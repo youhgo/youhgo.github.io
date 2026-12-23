@@ -370,7 +370,6 @@ From our logs, the user creation occurred at `23:05:09` UTC:
 We therefore need to check the machine's timezone configuration. On Windows, this is stored in the `SYSTEM` registry hive under `TimeZoneInformation`:
 
 ```bash
-rg -i "TimezoneInformation" SYSTEM_yarp.jsonl | jq
 rg -i "TimezoneInformation" ogre_hive.csv | cut -d '|' -f3,4,6
 \\HKLM\\System\ControlSet001\Control\TimeZoneInformation|ActiveTimeBias|420
 \\HKLM\\System\ControlSet001\Control\TimeZoneInformation|Bias|480
