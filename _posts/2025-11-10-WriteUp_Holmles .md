@@ -2,6 +2,7 @@
 classes: wide
 ---
 
+
 ## Using WAPP to Solve Hack The Box CTF: HOLMES - The Enduring Echoes
 
 You can play the challenge [here](https://app.hackthebox.com/sherlocks/Holmes%25202025%25203%253A%2520The%2520Enduring%2520Echo).
@@ -176,7 +177,9 @@ rg -iaN "2025-08-24" scheduled_tasks_xml.csv
 It matches our attacker command history, there is a command using `schtasks`:
 
 ```powershell
+
 cmd.exe /Q /c schtasks /create /tn ""SysHelper Update"" /tr ""powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\Werni\Appdata\Local\JM.ps1"" /sc minute /mo 2 /ru SYSTEM /f 1> \\127.0.0.1\ADMIN$\__1756076432.886685 2>&1
+
 ```
 
 We found our persistence mechanism: a scheduled task named `SysHelper Update` that executes the PowerShell script `C:\Users\Werni\Appdata\Local\JM.ps1`.
